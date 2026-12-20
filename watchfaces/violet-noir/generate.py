@@ -12,6 +12,9 @@ RES = 454
 C = RES / 2           # centre 227
 SS = 4                # suréchantillonnage pour l'anti-aliasing
 OUT = Path(__file__).parent
+LOGO_SRC = OUT.parent.parent / "public" / "pp-logo.png"   # logo PP du site
+LOGO_SIZE = 58
+LOGO_CENTER = (227, 122)                                   # sous l'index de 12 h
 
 WHITE = (240, 238, 245, 255)
 GREY = (95, 92, 105, 255)
@@ -103,7 +106,14 @@ def background():
                 (s(cx + r1 * math.cos(a_r)), s(cy + r1 * math.sin(a_r)))],
                fill=VIOLET if i % 6 == 0 else GREY, width=round(s(1.2)))
     heart(d, cx, cy - 14, 14, VIOLET)
-    return down(img).convert("RGB")
+    bg = down(img)
+    # logo Pixels Perspective sous le 12 (intégré au fond, statique)
+    if LOGO_SRC.exists():
+        with Image.open(LOGO_SRC) as logo:
+            logo = logo.convert("RGBA").resize((LOGO_SIZE, LOGO_SIZE), Image.Resampling.LANCZOS)
+        lx, ly = LOGO_CENTER
+        bg.alpha_composite(logo, (lx - LOGO_SIZE // 2, ly - LOGO_SIZE // 2))
+    return bg.convert("RGB")
 
 
 # ---------- aiguilles (pleine résolution, pivot au centre, pointant vers 12 h) ----------

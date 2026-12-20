@@ -14,7 +14,7 @@ Les intitulés exacts des menus varient selon la version de Theme Studio : suivr
 |---|---|---|---|
 | Background | `bg/background.png` | 0 | 0 |
 
-Le fond contient déjà les index, le guichet de date, le sous-cadran et le cœur.
+Le fond contient déjà les index, le logo PP sous le 12, le guichet de date, le sous-cadran et le cœur.
 
 ## 3. Aiguilles
 Les trois images font 454 × 454 et pointent vers 12 h ; le pivot est au centre.
